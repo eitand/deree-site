@@ -1,0 +1,61 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Days in Status for Jira</title><meta name="description" content="Time in status as real Jira fields: search it with JQL, use it in filters, dashboards and automation."><link rel="icon" href="logo.png"><style>
+:root{color-scheme:light dark;--bg:#fafaf8;--fg:#1d1d1b;--mute:#666;--line:#ddd;--accent:#c0266a;--code:#f1efe9}
+@media (prefers-color-scheme:dark){:root{--bg:#141413;--fg:#ecebe6;--mute:#a3a29c;--line:#333;--accent:#f472b6;--code:#22221f}}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+main{max-width:44rem;margin:0 auto;padding:2.5rem 1.25rem 4rem}
+h1{font-size:1.8rem;line-height:1.25;margin:0 0 .4rem}h2{font-size:1.2rem;margin:2.2rem 0 .6rem}
+a{color:var(--accent)}ul{padding-inline-start:1.2rem}li{margin:.4rem 0}
+code{background:var(--code);padding:.1rem .35rem;border-radius:4px;font-size:.92em}
+pre{background:var(--code);padding:.8rem 1rem;border-radius:8px;overflow-x:auto}pre code{padding:0}
+table{border-collapse:collapse;width:100%}th,td{text-align:start;padding:.45rem .6rem;border:1px solid var(--line);vertical-align:top}
+.head{display:flex;gap:1rem;align-items:center;margin-bottom:1.5rem}.head img{width:72px;height:72px}
+.lead{color:var(--mute);margin:0}nav{margin:0 0 2rem}footer{margin-top:3rem;color:var(--mute);font-size:.9rem}
+</style></head><body><main>
+<div class="head"><img src="logo.png" alt=""><div><h1>Days in Status</h1><p class="lead">Time in status as real Jira fields: search it with JQL, filter it, automate it.</p></div></div>
+<nav><a href="#start">Get started</a> · <a href="#use">Examples</a> · <a href="#limits">Good to know</a> · <a href="#faq">FAQ</a> · <a href="#support">Support</a> · <a href="privacy">Privacy</a></nav>
+
+<p>Jira knows when every status change happened, but it won't let you search on it. Days in Status, an app for Jira Cloud, turns that history into two read-only fields you can use anywhere Jira fields work:</p>
+<table><tr><th>Field</th><th>What it holds</th></tr>
+<tr><td><strong>Status entered</strong> (date and time)</td><td>When the work item entered its current status. Set within seconds of every change.</td></tr>
+<tr><td><strong>Days in status</strong> (number)</td><td>Whole days in the current status, refreshed once a day. Empty once the work is done.</td></tr></table>
+<p>An issue panel, <em>Time in status</em>, also shows how long the work item spent in every status.</p>
+
+<h2 id="start">Get started</h2>
+<ol>
+<li>Install Days in Status from the Atlassian Marketplace.</li>
+<li>Existing open work items are filled in automatically from their real status history. A Jira admin can follow progress under <em>Jira settings → Apps → Days in Status</em>.</li>
+<li><strong>Company-managed projects</strong> get both fields straight away. In a <strong>team-managed space</strong>, a space admin adds them once under <em>Space settings → Fields</em> (<em>Status entered</em>, <em>Days in status</em>).</li>
+<li>To show the count on a board, open the board's <em>View settings → Show fields</em> and add <em>Days in status</em>.</li>
+</ol>
+
+<h2 id="use">Examples</h2>
+<p>Work that has waited 5 days or more:</p>
+<pre><code>"Status entered" &lt;= -5d AND statusCategory != Done</code></pre>
+<p>Reviews waiting more than 3 days, oldest first:</p>
+<pre><code>status = "In Review" AND "Days in status" &gt;= 3 ORDER BY "Days in status" DESC</code></pre>
+<ul>
+<li><strong>Filters and subscriptions:</strong> save a query and subscribe the team lead to it.</li>
+<li><strong>Dashboards:</strong> add a <em>Filter Results</em> gadget with the fields as columns.</li>
+<li><strong>Automation:</strong> run a scheduled rule on the JQL to comment, escalate or reassign stuck work.</li>
+<li><strong>Exports:</strong> both fields appear in list views and CSV exports, for aging reports.</li>
+</ul>
+
+<h2 id="limits">Good to know</h2>
+<ul>
+<li><em>Days in status</em> is refreshed once a day, so it can be up to a day behind. <em>Status entered</em> is exact: <code>"Status entered" &lt;= -3d</code>.</li>
+<li>Days are whole 24-hour days, not business days.</li>
+<li>A move to Done keeps <em>Status entered</em> and empties <em>Days in status</em>. Reopening starts the count again from 0.</li>
+<li>Board cards show the number without a label: it is the days in the current status.</li>
+<li>An automation rule triggered by <em>Field value changed</em> on these fields runs on every update. Prefer a scheduled rule with a JQL condition.</li>
+</ul>
+
+<h2 id="faq">FAQ</h2>
+<p><strong>Jira boards already have "Days in column". How is this different?</strong><br>"Days in column" is a card indicator on one board. You can't search it in JQL, filter on it, use it in automation or export it. It also counts the column, not the status. Days in Status measures time since the last status change, as a field you can use everywhere.</p>
+<p><strong>Does any data leave my Jira site?</strong><br>No. The app runs on Atlassian Forge, with no external servers. It reads status history and writes only its own two fields. See the <a href="privacy">privacy policy</a>.</p>
+<p><strong>Does it change the issue's history or Updated date?</strong><br>No. The app's updates add no history entries, don't change <em>Updated</em> and don't send notifications.</p>
+<p><strong>What happens if I uninstall?</strong><br>The fields disappear from Jira. If you install again, they come back with their values.</p>
+
+<h2 id="support">Support</h2>
+<p>Email <a href="mailto:edtech.isr@gmail.com">edtech.isr@gmail.com</a> with your site name and what you see.</p>
+<footer>© EDTech · <a href="/">deree.dev</a> · <a href="privacy">Privacy policy</a></footer>
+</main></body></html>
